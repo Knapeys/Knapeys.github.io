@@ -1,6 +1,5 @@
 ---
 layout: default
-title: ""
 permalink: /
 ---
 
@@ -18,4 +17,4 @@ Hello, my name is Yasar. I am a third-year computer engineering student. I enjoy
 
 You can view my presentation and PDF below.
 
-[View Presentation →](https://knapeys.github.io/presentation/)
+[View Presentation →](/presentation/)
