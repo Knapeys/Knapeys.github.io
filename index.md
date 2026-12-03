@@ -13,6 +13,8 @@ Hello, my name is Yasar. I am a third-year computer engineering student. I enjoy
 
 ---
 
-## My Work
+# My Work
 
-[View Presentation →]({{ '/presentation/' | relative_url }})
+You can view my presentation below.
+
+[View Digital Fruit Fly Brain Presentation](./presentation/)
