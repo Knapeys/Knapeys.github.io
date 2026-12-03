@@ -13,8 +13,6 @@ Hello, my name is Yasar. I am a third-year computer engineering student. I enjoy
 
 ---
 
-# My Work
+## My Work
 
-You can view my presentation below.
-
-[View Digital Fruit Fly Brain Presentation](./presentation/)
+[View Presentation](https://knapeys.github.io/presentation/)
