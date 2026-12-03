@@ -7,7 +7,7 @@ permalink: /presentation/
 
 # Digital Fruit Fly Brain
 
-This page contains my presentation about the Digital Fruit Fly Brain.
+Welcome to my presentation.
 
 <iframe
   src="{{ '/pdf/The%20Digital%20Fruit%20Fly%20Brain.pdf' | relative_url }}"
@@ -16,6 +16,6 @@ This page contains my presentation about the Digital Fruit Fly Brain.
   style="border: none;">
 </iframe>
 
-[Download PDF]({{ '/pdf/The%20Digital%20Fruit%20Fly%20Brain.pdf' | relative_url }})
+[Download PDF](https://knapeys.github.io/pdf/The%20Digital%20Fruit%20Fly%20Brain.pdf)
 
-[← Back to Home]({{ '/' | relative_url }})
+[← Back to Home](https://knapeys.github.io/)
