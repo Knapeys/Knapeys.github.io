@@ -1,4 +1,3 @@
-
 ---
 layout: page
 title: Presentation
@@ -9,13 +8,12 @@ permalink: /presentation/
 
 Welcome to my presentation.
 
-<iframe
-  src="{{ '/pdf/The%20Digital%20Fruit%20Fly%20Brain.pdf' | relative_url }}"
-  width="100%"
-  height="800px"
-  style="border: none;">
-</iframe>
+<object data="https://knapeys.github.io/pdf/the-digital-fruit-fly-brain.pdf" type="application/pdf" width="100%" height="800px">
+  <p>Tarayıcınız PDF görüntülemeyi desteklemiyor. Sunumu indirmek için <a href="https://knapeys.github.io/pdf/the-digital-fruit-fly-brain.pdf" download>buraya tıklayın</a>.</p>
+</object>
 
-[Download PDF](https://knapeys.github.io/pdf/The%20Digital%20Fruit%20Fly%20Brain.pdf)
+<br>
 
-[← Back to Home](https://knapeys.github.io/)
+[Download PDF](https://knapeys.github.io/pdf/the-digital-fruit-fly-brain.pdf)
+
+[← Back to Home](/)
