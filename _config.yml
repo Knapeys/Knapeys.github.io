@@ -1,31 +1,5 @@
-# Site settings
 title: Yasar's Personal Page
-description: >-
-  Personal portfolio of Yasar, a third-year computer engineering student —
-  projects, presentations and a little about me.
-author: Yasar
-email: arda.yarayan6@gmail.com
-
-# This is a user site (Knapeys.github.io), served from the domain root,
-# so baseurl stays empty.
-url: "https://knapeys.github.io"
-baseurl: ""
-
-# Theme (supported natively by GitHub Pages)
 theme: minima
 
-# Pages shown in the navigation bar (in this order)
 header_pages:
-  - about.md
   - presentation.md
-
-markdown: kramdown
-plugins:
-  - jekyll-seo-tag
-  - jekyll-feed
-
-# Files that should not be published
-exclude:
-  - README.md
-  - Gemfile
-  - Gemfile.lock
