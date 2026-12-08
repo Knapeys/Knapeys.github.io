@@ -1,0 +1,324 @@
+---
+# Front matter is required so Jekyll processes this file.
+---
+
+// ------------------------------------------------------------
+// Minima theme variables (must be set BEFORE importing minima)
+// ------------------------------------------------------------
+$base-font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+$base-font-size:   17px;
+$base-line-height: 1.65;
+$spacing-unit:     32px;
+
+$text-color:       #1f2933;
+$background-color: #fbfbfa;
+$brand-color:      #2b5d8a;   // muted academic blue
+
+$grey-color:       #6b7280;
+$grey-color-light: #e5e7eb;
+$grey-color-dark:  #374151;
+
+$content-width:    860px;
+$on-palm:          640px;
+$on-laptop:        860px;
+
+@import "minima";
+
+// ------------------------------------------------------------
+// Palette helpers
+// ------------------------------------------------------------
+$accent-soft:  #eaf1f8;
+$border-color: #e5e7eb;
+$card-bg:      #ffffff;
+$radius:       10px;
+
+// ------------------------------------------------------------
+// Base typography
+// ------------------------------------------------------------
+body {
+  background-color: $background-color;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4 {
+  color: #111827;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+}
+
+h2 { font-size: 1.6rem; margin-top: 1.5rem; }
+h3 { font-size: 1.25rem; }
+
+a {
+  color: $brand-color;
+  text-decoration: none;
+  transition: color 0.15s ease;
+
+  &:visited { color: $brand-color; }
+  &:hover   { color: darken($brand-color, 12%); text-decoration: underline; }
+}
+
+.page-content {
+  padding: ($spacing-unit * 1.5) 0;
+}
+
+// ------------------------------------------------------------
+// Navigation bar
+// ------------------------------------------------------------
+.site-header {
+  border-top: 4px solid $brand-color;
+  border-bottom: 1px solid $border-color;
+  background-color: rgba(255, 255, 255, 0.95);
+  min-height: 64px;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.site-title,
+.site-title:visited {
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 60px;
+  color: #111827;
+
+  &:hover { color: $brand-color; text-decoration: none; }
+}
+
+.site-nav {
+  line-height: 60px;
+
+  .page-link {
+    color: $grey-color-dark;
+    font-size: 0.95rem;
+    font-weight: 500;
+    padding: 6px 10px;
+    border-radius: 6px;
+    transition: background-color 0.15s ease, color 0.15s ease;
+
+    &:hover {
+      color: $brand-color;
+      background-color: $accent-soft;
+      text-decoration: none;
+    }
+
+    // Minima adds a left margin between links; keep spacing even
+    &:not(:last-child) { margin-right: 4px; }
+  }
+
+  @include media-query($on-palm) {
+    top: 12px;
+    border-color: $border-color;
+    border-radius: 8px;
+    box-shadow: 0 6px 18px rgba(17, 24, 39, 0.08);
+
+    .page-link {
+      display: block;
+      padding: 8px 14px;
+      line-height: 1.5;
+      margin-right: 0;
+    }
+  }
+}
+
+// ------------------------------------------------------------
+// Page header (title of "page" layout pages)
+// ------------------------------------------------------------
+.post-header {
+  margin-bottom: $spacing-unit;
+  padding-bottom: ($spacing-unit / 2);
+  border-bottom: 1px solid $border-color;
+}
+
+.post-title {
+  font-size: 2.25rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+
+  @include media-query($on-laptop) {
+    font-size: 1.9rem;
+  }
+}
+
+.post-content {
+  h2 { font-size: 1.5rem; margin-bottom: 0.75rem; }
+  p  { margin-bottom: 1.1rem; }
+}
+
+.page-lead {
+  font-size: 1.1rem;
+  color: $grey-color-dark;
+  max-width: 680px;
+}
+
+.contact-line {
+  margin-top: 1.5rem;
+  padding: 14px 18px;
+  background-color: $accent-soft;
+  border-left: 3px solid $brand-color;
+  border-radius: 6px;
+}
+
+.back-link {
+  margin-top: $spacing-unit;
+  font-size: 0.95rem;
+}
+
+// ------------------------------------------------------------
+// Buttons
+// ------------------------------------------------------------
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 1.25rem 0 1.5rem;
+}
+
+.btn,
+.btn:visited {
+  display: inline-block;
+  padding: 10px 20px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.2;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  text-decoration: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+
+  &:hover { text-decoration: none; }
+
+  &:focus-visible {
+    outline: 3px solid rgba(43, 93, 138, 0.35);
+    outline-offset: 2px;
+  }
+}
+
+.btn-primary,
+.btn-primary:visited {
+  background-color: $brand-color;
+  color: #ffffff;
+
+  &:hover {
+    background-color: darken($brand-color, 8%);
+    color: #ffffff;
+  }
+}
+
+.btn-secondary,
+.btn-secondary:visited {
+  background-color: #ffffff;
+  border-color: $border-color;
+  color: $grey-color-dark;
+
+  &:hover {
+    border-color: $brand-color;
+    color: $brand-color;
+  }
+}
+
+// ------------------------------------------------------------
+// Home page
+// ------------------------------------------------------------
+.hero {
+  padding: ($spacing-unit / 2) 0 $spacing-unit;
+  margin-bottom: $spacing-unit;
+  border-bottom: 1px solid $border-color;
+}
+
+.hero-eyebrow {
+  margin-bottom: 0.5rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: $brand-color;
+}
+
+.hero-title {
+  font-size: 2.75rem;
+  font-weight: 750;
+  letter-spacing: -0.025em;
+  margin-bottom: 0.75rem;
+
+  @include media-query($on-palm) {
+    font-size: 2.1rem;
+  }
+}
+
+.hero-text {
+  font-size: 1.15rem;
+  color: $grey-color-dark;
+  max-width: 640px;
+}
+
+.section-title {
+  font-size: 1.35rem;
+  margin-bottom: 1rem;
+}
+
+.card {
+  background-color: $card-bg;
+  border: 1px solid $border-color;
+  border-radius: $radius;
+  padding: 24px 28px 8px;
+  box-shadow: 0 1px 2px rgba(17, 24, 39, 0.04);
+  transition: border-color 0.15s ease;
+
+  &:hover { border-color: darken($border-color, 10%); }
+
+  @include media-query($on-palm) {
+    padding: 20px 18px 4px;
+  }
+}
+
+.card-title {
+  margin-bottom: 0.5rem;
+  font-size: 1.25rem;
+}
+
+// ------------------------------------------------------------
+// PDF viewer
+// ------------------------------------------------------------
+.pdf-frame {
+  height: 80vh;
+  min-height: 520px;
+  border: 1px solid $border-color;
+  border-radius: $radius;
+  overflow: hidden;
+  background-color: #f3f4f6;
+  box-shadow: 0 1px 2px rgba(17, 24, 39, 0.04);
+
+  object {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  @include media-query($on-palm) {
+    height: 60vh;
+    min-height: 360px;
+  }
+}
+
+.pdf-fallback {
+  padding: 24px;
+  color: $grey-color-dark;
+}
+
+// ------------------------------------------------------------
+// Footer
+// ------------------------------------------------------------
+.site-footer {
+  border-top: 1px solid $border-color;
+  background-color: #ffffff;
+  font-size: 0.9rem;
+}
+
+.footer-heading {
+  font-size: 1rem;
+  font-weight: 650;
+}
