@@ -1,0 +1,626 @@
+---
+# Front matter is required so Jekyll compiles this file to /assets/main.css
+---
+
+// ==========================================================
+//  Minima theme base, configured through its Sass variables
+// ==========================================================
+$base-font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+$base-font-size:   16px;
+$base-line-height: 1.65;
+$spacing-unit:     32px;
+
+$text-color:       #1b1e26;
+$background-color: #f7f6f3;
+$brand-color:      #4353c9;
+
+$grey-color:       #6b7080;
+$grey-color-light: #e7e4de;
+$grey-color-dark:  #3d4250;
+
+$content-width:    1000px;
+$on-palm:          600px;
+$on-laptop:        900px;
+
+@import "minima";
+
+// ==========================================================
+//  Design tokens
+// ==========================================================
+:root {
+  --bg:           #{$background-color};
+  --surface:      #ffffff;
+  --ink:          #151821;
+  --text:         #{$text-color};
+  --muted:        #5f6474;
+  --faint:        #9a9eab;
+  --border:       #e7e4de;
+  --border-strong:#d6d2ca;
+  --accent:       #{$brand-color};
+  --accent-hover: #3442a8;
+  --accent-soft:  #eef0fb;
+
+  --font-sans: #{$base-font-family};
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --radius-sm: 8px;
+  --radius:    14px;
+  --radius-lg: 20px;
+
+  --shadow-sm: 0 1px 2px rgba(21, 24, 33, 0.05);
+  --shadow:    0 1px 2px rgba(21, 24, 33, 0.04), 0 8px 24px -12px rgba(21, 24, 33, 0.12);
+  --shadow-lg: 0 2px 4px rgba(21, 24, 33, 0.04), 0 18px 40px -18px rgba(21, 24, 33, 0.22);
+
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+// ==========================================================
+//  Base
+// ==========================================================
+html { scroll-behavior: smooth; }
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-feature-settings: "cv11", "ss01";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+::selection { background: var(--accent-soft); color: var(--ink); }
+
+h1, h2, h3, h4, h5, h6 {
+  color: var(--ink);
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+  transition: color 0.2s var(--ease);
+
+  &:visited { color: var(--accent); }
+  &:hover   { color: var(--accent-hover); text-decoration: none; }
+}
+
+a:focus-visible,
+.btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
+}
+
+hr {
+  height: 1px;
+  border: 0;
+  background: var(--border);
+  margin: 56px 0;
+}
+
+.wrapper {
+  max-width: 960px;
+  padding-left: 28px;
+  padding-right: 28px;
+
+  @include media-query($on-palm) {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+}
+
+.page-content {
+  padding: 72px 0 96px;
+
+  @include media-query($on-palm) {
+    padding: 40px 0 64px;
+  }
+}
+
+// ==========================================================
+//  Navigation bar
+// ==========================================================
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(247, 246, 243, 0.82);
+  -webkit-backdrop-filter: saturate(180%) blur(12px);
+  backdrop-filter: saturate(180%) blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+
+.topbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 68px;
+
+  @include media-query($on-palm) {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    min-height: 0;
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+}
+
+.brand,
+.brand:visited {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink);
+  font-weight: 650;
+  font-size: 15px;
+  letter-spacing: -0.01em;
+
+  &:hover { color: var(--ink); }
+  &:hover .brand-mark { transform: rotate(-6deg); }
+}
+
+.brand-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  transition: transform 0.3s var(--ease);
+}
+
+.topnav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  box-shadow: var(--shadow-sm);
+
+  @include media-query($on-palm) {
+    justify-content: space-between;
+  }
+}
+
+.topnav-link,
+.topnav-link:visited {
+  position: relative;
+  padding: 7px 16px;
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: color 0.2s var(--ease), background-color 0.2s var(--ease);
+
+  &:hover {
+    color: var(--ink);
+    background: #f2f1ed;
+  }
+
+  &.is-active {
+    color: #fff;
+    background: var(--ink);
+  }
+
+  @include media-query($on-palm) {
+    flex: 1;
+    text-align: center;
+    padding: 8px 10px;
+  }
+}
+
+// ==========================================================
+//  Shared typography pieces
+// ==========================================================
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 22px;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  line-height: 1.4;
+
+  &::before {
+    content: "";
+    width: 22px;
+    height: 1px;
+    background: currentColor;
+  }
+}
+
+.page-title {
+  font-size: #{"clamp(2.1rem, 1.5rem + 2.4vw, 3.25rem)"};
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.08;
+  margin-bottom: 18px;
+}
+
+.page-lead {
+  max-width: 680px;
+  font-size: #{"clamp(1.1rem, 1rem + 0.5vw, 1.3rem)"};
+  line-height: 1.6;
+  color: var(--muted);
+  margin-bottom: 28px;
+}
+
+// ==========================================================
+//  Buttons
+// ==========================================================
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+}
+
+.btn,
+.btn:visited {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 20px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.005em;
+  transition: background-color 0.2s var(--ease), border-color 0.2s var(--ease),
+              color 0.2s var(--ease), transform 0.2s var(--ease), box-shadow 0.2s var(--ease);
+
+  &:hover { transform: translateY(-1px); }
+  &:active { transform: translateY(0); }
+}
+
+.btn-primary,
+.btn-primary:visited {
+  background: var(--ink);
+  color: #fff;
+  box-shadow: 0 1px 2px rgba(21, 24, 33, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+
+  &:hover {
+    background: var(--accent);
+    color: #fff;
+    box-shadow: 0 8px 20px -8px rgba(67, 83, 201, 0.55);
+  }
+}
+
+.btn-ghost,
+.btn-ghost:visited {
+  background: var(--surface);
+  border-color: var(--border-strong);
+  color: var(--ink);
+
+  &:hover {
+    border-color: var(--ink);
+    color: var(--ink);
+  }
+}
+
+// Small document / download icons drawn with CSS masks
+%btn-icon {
+  content: "";
+  width: 16px;
+  height: 16px;
+  flex: none;
+  background-color: currentColor;
+  -webkit-mask: var(--icon) center / contain no-repeat;
+  mask: var(--icon) center / contain no-repeat;
+}
+
+.btn-pdf {
+  --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z'/%3E%3Cpath d='M14 2v6h6'/%3E%3Cpath d='M9 13h6M9 17h4'/%3E%3C/svg%3E");
+  &::before { @extend %btn-icon; }
+}
+
+.btn-download {
+  --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3v12'/%3E%3Cpath d='m7 10 5 5 5-5'/%3E%3Cpath d='M5 21h14'/%3E%3C/svg%3E");
+  &::before { @extend %btn-icon; }
+}
+
+// ==========================================================
+//  Home: intro
+// ==========================================================
+.intro {
+  position: relative;
+  padding: 24px 0 8px;
+
+  // Subtle dot grid that fades out
+  &::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: -72px;
+    right: -40px;
+    width: 420px;
+    height: 360px;
+    background-image: radial-gradient(rgba(21, 24, 33, 0.13) 1px, transparent 1px);
+    background-size: 18px 18px;
+    -webkit-mask-image: radial-gradient(closest-side, #000 30%, transparent);
+    mask-image: radial-gradient(closest-side, #000 30%, transparent);
+    pointer-events: none;
+
+    @include media-query($on-palm) {
+      width: 260px;
+      height: 260px;
+      right: -60px;
+      top: -40px;
+    }
+  }
+}
+
+.intro-lead {
+  max-width: 760px;
+  margin-bottom: 32px;
+  font-size: #{"clamp(1.55rem, 1.05rem + 2.2vw, 2.5rem)"};
+  font-weight: 550;
+  line-height: 1.28;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+
+.contact-chip {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 8px 16px 8px 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  box-shadow: var(--shadow-sm);
+  font-size: 14.5px;
+  color: var(--muted);
+  transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
+
+  &::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #3fb27f;
+    box-shadow: 0 0 0 4px rgba(63, 178, 127, 0.15);
+  }
+
+  strong { color: var(--ink); font-weight: 600; }
+  a      { font-weight: 500; }
+
+  &:hover {
+    border-color: var(--border-strong);
+    box-shadow: var(--shadow);
+  }
+}
+
+// ==========================================================
+//  Home: work section
+// ==========================================================
+.section-heading {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 28px;
+  font-size: 1.6rem;
+  font-weight: 650;
+
+  &::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+}
+
+.project-card {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease), border-color 0.3s var(--ease);
+
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--border-strong);
+  }
+
+  &:hover .project-visual::after { transform: scale(1.06); }
+
+  @include media-query($on-laptop) {
+    grid-template-columns: 1fr;
+  }
+}
+
+// Decorative panel: a calm "neural network" pattern made with gradients
+.project-visual {
+  position: relative;
+  min-height: 220px;
+  background-color: #151821;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px);
+  background-size: 16px 16px;
+  overflow: hidden;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 30% 38%, rgba(124, 138, 255, 0.95) 0 4px, transparent 5px),
+      radial-gradient(circle at 62% 30%, rgba(255, 255, 255, 0.9) 0 3px, transparent 4px),
+      radial-gradient(circle at 70% 64%, rgba(124, 138, 255, 0.9) 0 5px, transparent 6px),
+      radial-gradient(circle at 40% 70%, rgba(255, 255, 255, 0.85) 0 3px, transparent 4px),
+      radial-gradient(circle at 50% 50%, rgba(99, 115, 240, 0.45), transparent 60%);
+    transition: transform 0.6s var(--ease);
+  }
+
+  @include media-query($on-laptop) {
+    min-height: 160px;
+  }
+}
+
+.project-body {
+  padding: 36px 40px;
+
+  @include media-query($on-palm) {
+    padding: 26px 22px 28px;
+  }
+}
+
+.project-title {
+  margin-bottom: 10px;
+  font-size: 1.5rem;
+  font-weight: 650;
+  letter-spacing: -0.025em;
+}
+
+.project-text {
+  margin-bottom: 26px;
+  color: var(--muted);
+  font-size: 1.02rem;
+}
+
+// ==========================================================
+//  Inner pages
+// ==========================================================
+.page .page-body > *:last-child { margin-bottom: 0; }
+
+.page .btn-row { margin-bottom: 36px; }
+
+.pdf-viewer {
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+
+  object {
+    display: block;
+    width: 100%;
+    height: 80vh;
+    min-height: 560px;
+    max-height: 900px;
+    background: #eceae5;
+    border: 0;
+
+    @include media-query($on-palm) {
+      height: 65vh;
+      min-height: 380px;
+    }
+  }
+
+  // Fallback message when the browser can't embed the PDF
+  object p {
+    margin: 0;
+    padding: 48px 28px;
+    text-align: center;
+    color: var(--muted);
+  }
+}
+
+.pdf-viewer-bar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 18px;
+  border-bottom: 1px solid var(--border);
+  background: #fbfaf8;
+}
+
+.pdf-dots {
+  display: inline-flex;
+  gap: 6px;
+
+  i {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--border-strong);
+  }
+}
+
+.pdf-file {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.page-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 32px;
+
+  p { margin: 0; }
+}
+
+.link-back,
+.link-back:visited {
+  color: var(--muted);
+  font-size: 14.5px;
+  font-weight: 500;
+
+  &:hover { color: var(--ink); }
+}
+
+// ==========================================================
+//  Footer
+// ==========================================================
+.footer {
+  border-top: 1px solid var(--border);
+  font-size: 13.5px;
+  color: var(--faint);
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 28px;
+  padding-bottom: 28px;
+
+  p { margin: 0; }
+}
+
+.footer-top,
+.footer-top:visited {
+  color: var(--muted);
+  &:hover { color: var(--ink); }
+}
+
+// ==========================================================
+//  Accessibility: respect reduced-motion preferences
+// ==========================================================
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    transition: none !important;
+    transform: none !important;
+  }
+}

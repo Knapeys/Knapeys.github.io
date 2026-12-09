@@ -1,0 +1,11 @@
+---
+layout: default
+---
+<article class="page">
+  {%- unless page.hide_eyebrow %}
+  <p class="eyebrow">{{ page.title | escape }}</p>
+  {%- endunless %}
+  <div class="page-body">
+    {{ content }}
+  </div>
+</article>
