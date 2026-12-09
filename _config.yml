@@ -1,20 +1,5 @@
 title: Yasar's Personal Page
 theme: minima
 
-# User site (Knapeys.github.io) is served from the domain root,
-# so baseurl stays empty. Links use the relative_url filter.
-url: "https://knapeys.github.io"
-baseurl: ""
-
 header_pages:
-  - about.md
   - presentation.md
-
-markdown: kramdown
-plugins:
-  - jekyll-seo-tag
-
-exclude:
-  - Gemfile
-  - Gemfile.lock
-  - README.md
